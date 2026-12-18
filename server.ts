@@ -146,6 +146,7 @@ app.post("/api/coach/micro-break", async (req, res) => {
       model: MODEL,
       input: prompt,
       system_instruction: systemInstruction,
+      generation_config: { thinking_level: "low" },
       store: false,
       response_format: {
         type: "text",
