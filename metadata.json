@@ -1,0 +1,6 @@
+{
+  "name": "PulseRoom",
+  "description": "Privacy-first, real-time biomechanical posture, blink-rate, PERCLOS drowsiness, and AI ergonomics coach built for STEM For Tomorrow.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
