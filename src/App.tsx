@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Activity, ShieldCheck } from "lucide-react";
+import { Badge } from "./components/ui/badge";
+import { Button } from "./components/ui/button";
+import { Tabs, TabsList, TabsTrigger } from "./components/ui/tabs";
+import { TooltipProvider } from "./components/ui/tooltip";
 import { LiveMonitorView } from "./components/LiveMonitorView";
 import { CoachView } from "./components/CoachView";
 import { AnalyticsView } from "./components/AnalyticsView";
@@ -263,6 +267,7 @@ export default function App() {
   ];
 
   return (
+    <TooltipProvider delayDuration={200}>
     <div className="min-h-screen bg-[#0B0F17] text-[#E8EEF7] flex flex-col">
       {/* Compact Top Status Bar */}
       <header className="sticky top-0 z-30 bg-[#0B0F17]/92 backdrop-blur-md border-b border-slate-700/35">
@@ -272,7 +277,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab("monitor")}
-              className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0"
+              className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center">
                 <Activity className="w-4 h-4 text-emerald-400" />
@@ -280,53 +285,35 @@ export default function App() {
               PulseRoom
             </button>
 
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-mono text-emerald-300 whitespace-nowrap shrink-0">
+            <Badge variant="emerald" className="hidden xl:inline-flex font-mono px-3 py-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               100% On-Device Vision • Zero Frames Uploaded
-            </span>
+            </Badge>
           </div>
 
           {/* Right Quick Actions: 3s Calibrate + Simulated/Webcam Toggle */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
+            <Button
               type="button"
               onClick={handleStartCalibration}
               disabled={calibrating}
-              className="px-3.5 py-2 text-xs font-medium rounded-lg bg-cyan-400 text-slate-950 hover:bg-cyan-300 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0"
+              size="sm"
             >
               {calibrating
                 ? `Calibrating ${Math.ceil(calibrationRemainingSec)}s`
                 : "3s Calibrate"}
-            </button>
+            </Button>
 
-            <div
-              role="group"
+            <Tabs
+              value={sensorMode}
+              onValueChange={(v) => setSensorMode(v as SensorMode)}
               aria-label="Sensor Mode"
-              className="flex items-center p-0.5 rounded-lg bg-[#131B29] border border-slate-700/45 shrink-0"
             >
-              <button
-                type="button"
-                onClick={() => setSensorMode("simulated")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  sensorMode === "simulated"
-                    ? "bg-emerald-500/20 text-emerald-200"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                Simulated
-              </button>
-              <button
-                type="button"
-                onClick={() => setSensorMode("camera")}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  sensorMode === "camera"
-                    ? "bg-emerald-500/20 text-emerald-200"
-                    : "text-slate-400 hover:text-slate-200"
-                }`}
-              >
-                Webcam
-              </button>
-            </div>
+              <TabsList>
+                <TabsTrigger value="simulated">Simulated</TabsTrigger>
+                <TabsTrigger value="camera">Webcam</TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
         </div>
 
@@ -417,5 +404,6 @@ export default function App() {
         </div>
       </footer>
     </div>
+    </TooltipProvider>
   );
 }

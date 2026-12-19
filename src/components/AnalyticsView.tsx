@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Trash2 } from "lucide-react";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 import { formatAlertLabel } from "../core/telemetry/TelemetryEngine";
 import type { CompletedBreakRecord, SessionSample } from "../core/telemetry/types";
 
@@ -90,7 +92,7 @@ export function AnalyticsView({
     <div className="space-y-6">
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="glass-card rounded-xl p-4">
+        <Card className="p-4">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
             Healthy Posture %
           </p>
@@ -101,9 +103,9 @@ export function AnalyticsView({
           <p className="text-[11px] text-slate-500 mt-1 tabular-nums">
             {(healthySecondsTotal / 60).toFixed(1)} optimal min
           </p>
-        </div>
+        </Card>
 
-        <div className="glass-card rounded-xl p-4">
+        <Card className="p-4">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
             Avg Blink Rate
           </p>
@@ -112,9 +114,9 @@ export function AnalyticsView({
             <span className="text-xs font-normal text-slate-500 ml-1">BPM</span>
           </p>
           <p className="text-[11px] text-slate-500 mt-1">Floor ≥ 10 BPM</p>
-        </div>
+        </Card>
 
-        <div className="glass-card rounded-xl p-4">
+        <Card className="p-4">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
             Strain Alerts Prevented
           </p>
@@ -125,9 +127,9 @@ export function AnalyticsView({
           <p className="text-[11px] text-slate-500 mt-1 tabular-nums">
             {completedBreaks.length} guided breaks done
           </p>
-        </div>
+        </Card>
 
-        <div className="glass-card rounded-xl p-4">
+        <Card className="p-4">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
             Avg Posture Score
           </p>
@@ -136,9 +138,9 @@ export function AnalyticsView({
             <span className="text-xs font-normal text-slate-500 ml-1">/100</span>
           </p>
           <p className="text-[11px] text-slate-500 mt-1">Target ≥ 65</p>
-        </div>
+        </Card>
 
-        <div className="glass-card rounded-xl p-4 col-span-2 lg:col-span-1">
+        <Card className="p-4 col-span-2 lg:col-span-1">
           <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
             Peak PERCLOS
           </p>
@@ -147,11 +149,11 @@ export function AnalyticsView({
             <span className="text-xs font-normal text-slate-500 ml-1">%</span>
           </p>
           <p className="text-[11px] text-slate-500 mt-1">Alert ≥ 12.0%</p>
-        </div>
+        </Card>
       </div>
 
       {/* Dual-Axis Gradient Chart */}
-      <section className="glass-card rounded-xl p-5 space-y-4">
+      <Card className="p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-100">
@@ -168,14 +170,16 @@ export function AnalyticsView({
             <span className="inline-flex items-center gap-2 text-emerald-300">
               <span className="w-4 h-0.5 border-t-2 border-dashed border-emerald-400 inline-block" /> Blink Rate (BPM)
             </span>
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               onClick={onClearHistory}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-slate-300 bg-[#0B0F17]/70 border border-slate-700/40 rounded-md hover:text-rose-300 hover:border-rose-500/40 transition-colors whitespace-nowrap"
+              className="hover:text-rose-300 hover:border-rose-500/40"
             >
               <Trash2 className="w-3 h-3" />
               Clear Data
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -403,7 +407,7 @@ export function AnalyticsView({
             )}
           </div>
         )}
-      </section>
+      </Card>
     </div>
   );
 }

@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronUp, Play, XCircle } from "lucide-react";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 import {
   runTelemetryUnitTests,
   type TelemetryTestResult,
@@ -44,30 +47,31 @@ export function StemTestsView() {
   return (
     <div className="space-y-6">
       {/* Verification Panel with Clean Green Check Badges */}
-      <section className="glass-card rounded-xl p-5 space-y-4">
+      <Card className="p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2.5">
               <h2 className="text-base font-semibold text-slate-100">
                 Telemetry Math Verification Suite
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-mono bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 rounded-full tabular-nums">
+              <Badge variant="emerald" className="font-mono tabular-nums">
                 <CheckCircle2 className="w-3 h-3" />
                 {passedCount}/{results.length} Passing
-              </span>
+              </Badge>
             </div>
             <p className="text-xs text-slate-400">
               Deterministic unit assertions covering blink hysteresis, rolling BPM, posture degradation, tilt timers, and PERCLOS drowsiness math.
             </p>
           </div>
-          <button
+          <Button
             type="button"
+            variant="emerald"
             onClick={handleRunTests}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-emerald-400 text-slate-950 rounded-lg hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
+            className="bg-emerald-400 text-slate-950 hover:bg-emerald-300 border-0 shrink-0"
           >
             <Play className="w-3.5 h-3.5" />
             Run All 5 Tests
-          </button>
+          </Button>
         </div>
 
         <div className="overflow-x-auto border border-slate-700/40 rounded-lg">
@@ -113,7 +117,7 @@ export function StemTestsView() {
             </tbody>
           </table>
         </div>
-      </section>
+      </Card>
 
       {/* Collapsible Biomechanical Formulas Card */}
       <section className="glass-card rounded-xl overflow-hidden">

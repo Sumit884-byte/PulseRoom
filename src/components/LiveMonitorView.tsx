@@ -1,4 +1,8 @@
 import { Layers, RotateCcw, SlidersHorizontal, Sparkles } from "lucide-react";
+import { Alert, AlertDescription } from "./ui/alert";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
+import { Separator } from "./ui/separator";
 import { SensorViewport } from "./SensorViewport";
 import {
   TELEMETRY_THRESHOLDS,
@@ -88,7 +92,7 @@ function CircularGauge({
   const offset = c * (1 - clamped);
 
   return (
-    <div className="glass-card rounded-xl p-5 flex items-center gap-5">
+    <Card className="p-5 flex items-center gap-5">
       <div className="relative w-[108px] h-[108px] shrink-0">
         <svg viewBox="0 0 120 120" className="w-full h-full">
           <defs>
@@ -141,7 +145,7 @@ function CircularGauge({
         <p className="text-xs text-slate-300 font-mono tabular-nums">{subtitle}</p>
         <p className="text-[11px] text-slate-500 leading-snug">{detail}</p>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -203,30 +207,34 @@ export function LiveMonitorView({
     <div className="space-y-6">
       {/* Contextual Strain Banner */}
       {coachTriggerReady && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-rose-500/10 border border-rose-500/35">
+        <Alert
+          variant="rose"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-3.5"
+        >
           <div className="space-y-0.5">
             <p className="text-xs font-mono text-rose-300">
               ▲ {formatAlertLabel(snapshot.strainAlert)}
             </p>
-            <p className="text-sm text-slate-200">
+            <AlertDescription className="text-sm text-slate-200">
               Launch a personalized 60-second AI reset using only your aggregated numeric telemetry.
-            </p>
+            </AlertDescription>
           </div>
-          <button
+          <Button
             type="button"
+            variant="emerald"
             onClick={onOpenCoachBreak}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium bg-emerald-400 text-slate-950 rounded-lg hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0"
+            className="bg-emerald-400 text-slate-950 hover:bg-emerald-300 border-0 shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Generate 60s Micro-Break
-          </button>
-        </div>
+          </Button>
+        </Alert>
       )}
 
       {/* Main Split Stage */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Control Rail */}
-        <aside className="lg:col-span-4 glass-card rounded-xl p-5 space-y-5">
+        <Card className="lg:col-span-4 p-5 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-700/40 pb-3">
             <div className="flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-emerald-400" />
@@ -276,34 +284,37 @@ export function LiveMonitorView({
           )}
 
           {/* Quick Controls */}
-          <div className="space-y-2.5 pt-2 border-t border-slate-700/40">
-            <button
+          <div className="space-y-2.5 pt-2">
+            <Separator className="mb-3" />
+            <Button
               type="button"
               onClick={onStartCalibration}
               disabled={calibrating}
-              className="w-full px-4 py-2.5 text-xs font-medium bg-cyan-400 text-slate-950 rounded-lg hover:bg-cyan-300 disabled:opacity-60 transition-colors"
+              className="w-full"
             >
               {calibrating
                 ? `Calibrating… ${Math.ceil(calibrationRemainingSec)}s`
                 : "Calibrate Baseline (3s)"}
-            </button>
+            </Button>
             <div className="grid grid-cols-2 gap-2">
-              <button
+              <Button
                 type="button"
+                variant="outline"
                 onClick={onToggleOverlay}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#0B0F17]/70 border border-slate-700/40 text-slate-200 rounded-lg hover:border-slate-500 transition-colors whitespace-nowrap"
+                className="w-full"
               >
                 <Layers className="w-3.5 h-3.5 text-slate-400" />
                 {showOverlay ? "Hide Overlay" : "Show Overlay"}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="outline"
                 onClick={onResetSession}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium bg-[#0B0F17]/70 border border-slate-700/40 text-slate-200 rounded-lg hover:border-slate-500 transition-colors whitespace-nowrap"
+                className="w-full"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
                 Reset Window
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -325,7 +336,7 @@ export function LiveMonitorView({
               <span className="tabular-nums text-slate-200">{snapshot.totalBlinks}</span>
             </div>
           </div>
-        </aside>
+        </Card>
 
         {/* Right HUD + Dual Circular Gauges */}
         <section className="lg:col-span-8 space-y-5">
@@ -396,9 +407,9 @@ export function LiveMonitorView({
         ].map((metric) => {
           const tone = toneFor(metric.state);
           return (
-            <div
+            <Card
               key={metric.label}
-              className="glass-card rounded-xl px-4 py-3.5 flex flex-col justify-between gap-2"
+              className="px-4 py-3.5 flex flex-col justify-between gap-2"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
@@ -418,7 +429,7 @@ export function LiveMonitorView({
                   {metric.threshold}
                 </span>
               </div>
-            </div>
+            </Card>
           );
         })}
       </section>
